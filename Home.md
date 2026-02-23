@@ -4,10 +4,10 @@
 # Welcome
 
 Welcome to the official documentation for the **Solar-Powered Autonomous Mower (SPAM) Robot**. This project represents a shift from traditional, fossil-fuel-intensive lawn maintenance to a zero-emission, energy-independent robotic solution.
-
-<img width="378" height="213" alt="image" src="https://github.com/user-attachments/assets/132f321c-15c7-4eb2-8e73-c78d294b58f7" /> ---------->
- 
-<img width="460" height="375" alt="image" src="https://github.com/user-attachments/assets/e1d6c257-91cf-4f32-bbfd-9bc5a19f6536" />
+| **Phase 1: Conceptual Design** | **Phase 2: Hardware Realization** |
+| :---: | :---: |
+| <img width="378" height="213" alt="Conceptual Design" src="https://github.com/user-attachments/assets/132f321c-15c7-4eb2-8e73-c78d294b58f7" /> | <img width="460" height="375" alt="Hardware Implementation" src="https://github.com/user-attachments/assets/e1d6c257-91cf-4f32-bbfd-9bc5a19f6536" /> |
+| *Abstract Architecture and Schematic Planning* | *Final Assembly and Component Integration* |
 
 By integrating high-efficiency photovoltaic harvesting with a custom-engineered energy storage system, this robot aims to provide a sustainable alternative for residential and agricultural landscaping.
 
