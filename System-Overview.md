@@ -1,116 +1,58 @@
-System Overview
-1️⃣ Introduction
+**System Overview**
 
-The Solar-Powered Autonomous Lawn Mower Robot is designed as a fully energy-independent system powered by renewable energy. The architecture integrates solar energy harvesting, energy storage, motor control, and (future) autonomous navigation into a single modular robotic platform.
+# Overview
 
-The system is divided into four main subsystems:
+The Solar-Powered Autonomous Mower is engineered as a zero-emission, energy-independent robotic platform. The project replaces high-maintenance fossil fuel engines with a modular electrical architecture that integrates renewable energy harvesting, advanced chemical energy storage, and high-torque actuation.
 
-Power & Energy System
+The system is designed to operate within a closed-loop energy cycle, where environmental energy is captured, regulated, and converted into mechanical work for lawn maintenance.
 
-Mechanical & Drive System
 
-Control System
 
-Autonomous Navigation System (In Development)
+# System Architecture
 
-2️⃣ High-Level Architecture
-        ☀ Solar Panel (50W)
-                │
-                ▼
-             MPPT
-                │
-                ▼
-      Custom Battery Pack + BMS
-                │
-      ┌─────────┼─────────┐
-      ▼         ▼         ▼
- Drive Motors  Cutting   Control
-   (x4)        Motors     Unit
-                (x2)
+The robot is organized into four primary functional domains, each responsible for a critical aspect of the machine’s operation:
 
-The energy flows from the solar panel through the MPPT charge controller into the custom-designed battery pack. The battery supplies power to:
+**1. Power & Energy Subsystem**
+* **Solar Harvesting:** Utilizes a 50W photovoltaic module as the primary energy source.
+* **Energy Regulation:** Employs an MPPT controller for DC-DC buck conversion.
+* **Storage & Management:** Features a custom-integrated $LiFePO_4$ pack with a dedicated BMS for safety and longevity.
 
-Four drive motors (mobility)
+**2. Mechanical & Actuation Subsystem**
+* **Propulsion:** A 4-motor drive configuration providing differential steering and high-traction mobility.
+* **Cutting Mechanism:** Dual high-speed motors utilizing a trimmer-line (misina) assembly for efficient vegetation clearing.
+* **Chassis:** A custom-fabricated frame designed to support the solar module while protecting internal electronics.
 
-Two brushless cutting motors
+**3. Command & Control Subsystem**
+* **Logic Core:** Manages motor driver signals, power distribution, and system-wide safety protocols.
+* **Firmware:** Implements motor control algorithms and energy-monitoring logic.
 
-Control electronics
+**4. Navigation & Perception (Phase II)**
+* **Obstacle Avoidance:** Integration of ultrasonic/proximity sensors for safety.
+* **Efficiency Mapping:** (Planned) Coverage-based routing to minimize redundant energy expenditure.
 
-3️⃣ Subsystem Breakdown
-🔋 Power & Energy System
 
-Responsible for:
 
-Energy harvesting (solar panel)
+# Operational Energy Flow
 
-Maximum efficiency charging (MPPT)
+The system architecture prioritizes energy efficiency through a cascaded power delivery model:
 
-Energy storage (custom battery)
+**Energy Harvesting Layer:**
+Solar Panel → MPPT Regulation
 
-Protection & balancing (BMS)
+**Energy Storage Layer:**
+MPPT Output → BMS Protection → $LiFePO_4$ Reservoir
 
-This subsystem ensures:
+**Work Delivery Layer:**
+Battery Bus → Motor Controllers → Propulsion/Cutting Actuators
 
-Stable voltage supply
+# Design Philosophy
 
-Overcurrent protection
+The development of this platform is guided by three core engineering principles:
 
-Safe charging/discharging
+* **Total Energy Independence:** By matching the solar harvesting capacity with the daily operational duty cycle, the robot eliminates dependency on the electrical grid and fossil fuels.
+* **Modular Scalability:** The subsystem-based design allows for independent upgrades (e.g., increasing battery capacity or adding higher-torque motors) without redesigning the entire architecture.
+* **Safety-Centric Engineering:** Multiple hardware and software fail-safes (BMS cut-offs, tilt sensors, and emergency stops) are implemented to ensure safe operation in residential or agricultural environments.
 
-🛞 Mechanical & Drive System
+# System Impact
 
-Includes:
-
-4 drive motors for movement
-
-2 brushless motors for cutting mechanism
-
-Custom chassis
-
-Trimmer-line cutting assembly
-
-The drive motors enable forward, backward, and turning maneuvers.
-
-🧠 Control System
-
-Responsible for:
-
-Motor control logic
-
-Power distribution management
-
-System monitoring
-
-Safety control
-
-Firmware is available in the project repository.
-
-🤖 Autonomous Navigation (Planned)
-
-Currently under development.
-
-Planned features:
-
-Obstacle detection
-
-Coverage-based navigation
-
-Energy-aware routing
-
-Low-cost implementation (no GPS dependency)
-
-4️⃣ Design Philosophy
-
-This system is designed with:
-
-Sustainability first approach
-
-Energy independence
-
-Low operational cost
-
-Scalable modular architecture
-
-Safety-focused engineering
-
-Unlike traditional lawn mowers, this robot eliminates fossil fuel dependency and reduces environmental impact.
+By transitioning to a solar-electric architecture, the robot provides a sustainable alternative to traditional maintenance tools. The result is a platform that reduces the carbon footprint of landscaping while offering a cost-effective, autonomous solution for long-term vegetation management.
