@@ -1,15 +1,15 @@
-MPPT Subsystem
-Overview
+**MPPT Subsystem**
+# Overview
 
 The photovoltaic module operates at a maximum power voltage of 20.84 V, while the actuation system is based on a 12 V DC bus. Due to this voltage mismatch, a regulated power conversion stage is required.
 
 An MPPT (Maximum Power Point Tracking) charge controller is implemented between the solar panel and the battery subsystem to ensure optimal energy harvesting and stable charging.
 
-Energy flow:
+**Energy flow:**
 
 Solar Panel → MPPT → 12 V Battery → Motor Bus
 
-Electrical Justification
+**Electrical Justification**
 
 At standard test conditions:
 
@@ -21,7 +21,7 @@ Maximum Power Current (Imp): 2.40 A
 
 The MPPT maintains operation near the maximum power point and performs controlled buck conversion to the 12 V battery domain.
 
-Without MPPT:
+**Without MPPT:**
 
 Panel voltage would collapse toward battery voltage
 
