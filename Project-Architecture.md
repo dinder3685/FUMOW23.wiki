@@ -1,120 +1,98 @@
 Project Architecture
-1️⃣ Architectural Philosophy
+I. System-Level Architecture
 
-The Solar-Powered Autonomous Lawn Mower Robot is designed using a modular system architecture, separating energy management, motion control, cutting mechanism, and future autonomous intelligence into independent but interconnected subsystems.
+The proposed solar-powered autonomous lawn mower is structured as a modular cyber-physical system integrating renewable energy harvesting, energy storage, power electronics, actuation, and embedded control.
 
-This approach ensures:
+The architecture is divided into four primary subsystems:
 
-Scalability
+Energy Generation Subsystem
 
-Fault isolation
+Energy Storage and Management Subsystem
 
-Easier debugging
+Actuation Subsystem
 
-Upgrade flexibility
+Embedded Control Subsystem
 
-Energy efficiency
+A future Autonomous Navigation Subsystem is planned but not yet implemented.
 
-2️⃣ Layered Architecture Model
+II. Energy Generation and Storage Architecture
 
-The system is structured into four architectural layers:
+The system is powered by a 50 W photovoltaic panel. The output of the panel is regulated using a Maximum Power Point Tracking (MPPT) charge controller to maximize energy extraction under variable irradiance conditions.
 
-┌─────────────────────────────────────┐
-│        Autonomous Layer (WIP)      │
-│  - Navigation Logic                │
-│  - Obstacle Detection              │
-│  - Coverage Algorithm              │
-└─────────────────────────────────────┘
-┌─────────────────────────────────────┐
-│        Control Layer               │
-│  - Microcontroller                 │
-│  - Motor Control Logic             │
-│  - Safety Monitoring               │
-└─────────────────────────────────────┘
-┌─────────────────────────────────────┐
-│        Power Management Layer      │
-│  - MPPT                            │
-│  - Battery Pack                    │
-│  - BMS                             │
-└─────────────────────────────────────┘
-┌─────────────────────────────────────┐
-│        Energy Source Layer         │
-│  - 50W Solar Panel                 │
-└─────────────────────────────────────┘
-3️⃣ Energy Flow Architecture
+The regulated output feeds a custom-designed battery pack equipped with a Battery Management System (BMS). The BMS provides:
 
-The energy system follows a controlled and protected flow:
+Overcharge protection
 
-Solar Panel → MPPT → Battery Pack → BMS → Load Distribution → Motors & Control Unit
+Over-discharge protection
 
-Key principles:
+Overcurrent protection
 
-MPPT maximizes solar harvesting efficiency
+Cell balancing
 
-Battery acts as energy buffer
+The battery serves as the primary energy buffer, ensuring continuous operation independent of real-time solar availability.
 
-BMS protects against overcurrent, overcharge, and deep discharge
+Energy flow can be summarized as:
 
-Load is distributed based on operational demand
+Photovoltaic Panel → MPPT → Battery Pack → Load Distribution Network
 
-4️⃣ Power Distribution Architecture
+III. Power Distribution Strategy
 
-Power is divided into two main branches:
+The power distribution network is separated into two domains:
 
-🔹 High-Power Branch
+A. High-Power Domain
 
-4 Drive Motors
+Four drive motors (locomotion)
 
-2 Brushless Cutting Motors
+Two brushless cutting motors
 
-ESC or Motor Drivers
+These loads are characterized by high transient current demand and are electrically isolated from low-power electronics to mitigate noise and voltage instability.
 
-🔹 Low-Power Branch
+B. Low-Power Domain
 
 Microcontroller
 
-Sensors (future)
+Control circuitry
 
-Control electronics
+Future sensor modules
 
-This separation improves:
+This separation enhances system robustness and improves electromagnetic compatibility.
 
-Voltage stability
+IV. Actuation Subsystem
 
-Noise isolation
+The mechanical actuation system consists of:
 
-System reliability
+Four drive motors for differential mobility
 
-5️⃣ Mechanical–Electrical Integration
+Two brushless motors for the cutting mechanism (trimmer-line based system)
 
-The mechanical structure is tightly integrated with:
+Motor control is implemented via appropriate driver or ESC modules, depending on motor type. The actuation subsystem is dimensioned according to torque and current requirements of lawn mowing operations.
 
-Battery placement for center of gravity stability
+V. Embedded Control Architecture
 
-Solar panel mounting for maximum exposure
+The control layer is implemented using a microcontroller-based architecture responsible for:
 
-Motor positioning for balanced torque distribution
+Motor control logic
 
-Cutting system isolated from control electronics
+Power state monitoring
 
-6️⃣ Expandability Design
+Safety enforcement mechanisms
 
-The architecture is intentionally designed to support:
+Future navigation integration
 
-Future autonomous navigation modules
+The firmware is structured to allow modular extension for autonomous behavior and sensor fusion algorithms.
 
-Additional sensors
+VI. Design Considerations
 
-Remote monitoring
+The architecture was developed with the following design constraints:
 
-IoT connectivity
+Energy autonomy
 
-Smart energy optimization algorithms
+Modularity
 
-7️⃣ Architectural Advantages
+Electrical safety
 
-✔ Fully renewable-powered system
-✔ Modular & scalable
-✔ Reduced fossil fuel dependency
-✔ Energy-optimized design
-✔ Cost-effective autonomy strategy
+Scalability
+
+Cost efficiency
+
+Unlike conventional gasoline-based lawn mowers, the proposed architecture eliminates fossil fuel dependency and enables renewable-powered operation without grid connection.
