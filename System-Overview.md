@@ -2,6 +2,10 @@
 
 # Overview
 
+
+<img width="489" height="322" alt="image" src="https://github.com/user-attachments/assets/17ddc6f5-df9f-481d-9014-3d675447aeaf" />
+
+
 The Solar-Powered Autonomous Mower is engineered as a zero-emission, energy-independent robotic platform. The project replaces high-maintenance fossil fuel engines with a modular electrical architecture that integrates renewable energy harvesting, advanced chemical energy storage, and high-torque actuation.
 
 The system is designed to operate within a closed-loop energy cycle, where environmental energy is captured, regulated, and converted into mechanical work for lawn maintenance.
