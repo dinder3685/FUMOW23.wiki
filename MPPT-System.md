@@ -1,84 +1,64 @@
-MPPT Charge Controller
-1. Role in the System
+MPPT Subsystem
+Overview
 
-The MPPT (Maximum Power Point Tracking) controller connects the 50W solar panel to the 12V battery system.
+The photovoltaic module operates at a maximum power voltage of 20.84 V, whereas the actuation system is designed around a 12 V bus. This voltage mismatch necessitates an intermediate power conversion stage.
 
-Since the solar panel operates around 20–24V and the motors operate at 12V, direct connection is not possible. The MPPT performs voltage conversion and ensures maximum power extraction from the panel.
+An MPPT (Maximum Power Point Tracking) charge controller is therefore implemented between the solar panel and the battery subsystem.
 
-Energy flow:
+System energy path:
 
-Solar Panel (20–24V) → MPPT (Buck Conversion) → 12V Battery → Motors
+Solar Panel → MPPT → 12 V Battery → Motor Bus
 
-2. Why MPPT Is Required
+Electrical Rationale
 
-The solar panel parameters:
+At standard test conditions:
 
-Vmp: 20.84V
+Maximum Power: 50 W
 
-Imp: 2.40A
+Maximum Power Voltage: 20.84 V
 
-Pmax: 50W
+Maximum Power Current: 2.40 A
 
-If the panel were directly connected to a 12V battery:
+The MPPT maintains the panel near its maximum power point and performs controlled buck conversion to the 12 V battery domain.
 
-Panel voltage would collapse to ~12V
+If the panel were directly connected to the battery:
 
-Maximum power would not be extracted
+Operating voltage would collapse toward battery voltage
 
-System efficiency would significantly decrease
+Extracted power would be significantly reduced
 
-The MPPT keeps the panel operating near 20.8V (maximum power voltage) and converts it down to proper battery charging voltage (typically 13–14.4V for a 12V system).
+Charging efficiency would degrade
 
-3. Power Conversion in a 12V System
+The MPPT prevents this by dynamically adjusting the duty cycle of the DC-DC stage to maintain optimal operating conditions.
 
-Maximum solar power:
+Power Availability in a 12 V System
 
-50W
+Under ideal irradiance:
 
-Available current at 12V (ideal case):
+Available current at 12 V ≈ 50 W / 12 V ≈ 4.1 A
 
-50W / 12V ≈ 4.1A
+This current is sufficient for battery charging but insufficient to directly sustain motor startup peaks. Therefore, the battery acts as a transient power buffer.
 
-This means under full sunlight, the system can theoretically provide about 4A charging current to the battery (minus conversion losses).
+The solar subsystem primarily:
 
-Since motor current peaks can exceed this value, the battery acts as a power buffer.
+Extends operational runtime
 
-The solar panel:
+Reduces depth of discharge
 
-Reduces battery discharge rate
+Supports partial energy autonomy
 
-Extends runtime
+It does not directly drive high-current loads.
 
-Supports energy autonomy
+System-Level Significance
 
-Does NOT directly power motors during high load peaks
+The combination of a ~21 V MPP panel with MPPT regulation is electrically consistent with a 12 V motor architecture because it:
 
-4. System Stability Benefits
+Provides sufficient voltage headroom for efficient buck conversion
 
-Using MPPT provides:
+Ensures stable charging under temperature and irradiance variations
 
-Stable battery charging
+Improves overall energy utilization
 
-Overvoltage protection
+Enhances battery lifespan
 
-Improved efficiency (typically 90–97%)
-
-Better performance under variable sunlight
-
-Increased battery lifespan
-
-5. Project-Level Justification
-
-Because the project uses 12V motors, a 20V-class solar panel with MPPT is electrically optimal.
-
-It provides:
-
-Voltage headroom for regulation
-
-Efficient buck conversion
-
-Improved solar utilization
-
-Reduced dependency on external charging
-
-This makes the system energy-assisted rather than purely battery-dependent.
+This configuration enables a renewable-assisted 12 V robotic platform with improved operational sustainability.
